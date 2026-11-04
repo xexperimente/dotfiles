@@ -39,6 +39,7 @@ vim.o.incsearch = true
 vim.opt.shortmess:append('w') -- Flatten write message
 vim.opt.shortmess:append('s') -- Don't show search flip message
 vim.opt.shortmess:append('S') -- Don't show search count
+vim.opt.iskeyword:append('-') -- set-key is one word
 
 ---@diagnostic disable-next-line: missing-fields
 vim.opt.listchars = {
