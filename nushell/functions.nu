@@ -31,7 +31,9 @@ def sync_notes [] {
   print "Done\n"
 }
 
-# Kill all running git processes
-def kill_git [] {
-  ps | grep git | each {|x| kill --force $x.pid }
-}
+# Not needed anymore - Kill all running git processes
+# On Windows do:
+# git config --global core.fsmonitor false
+# def kill_git [] {
+#   ps | grep git | each {|x| kill --force $x.pid }
+# }

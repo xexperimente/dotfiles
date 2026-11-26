@@ -7,6 +7,7 @@ alias rg = find
 alias subl = sublime_text.exe
 alias vi = nvim
 alias nv = nvim
+alias nvt = with-env { NVIM_APPNAME: "nvimtest" } { nvim }
 
 # Git
 alias gs = git status
