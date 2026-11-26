@@ -10,10 +10,10 @@ M.diagnostics = {
 
 --- For folding.
 M.arrows = {
-    right = '',
-    left = '',
-    up = '',
-    down = '',
+	right = '',
+	left = '',
+	up = '',
+	down = '',
 }
 
 -- Mason UI

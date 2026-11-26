@@ -1,29 +1,27 @@
-local add_on_event = require('pack').add_on_event
+-- r4ppz/lspeek.nvim
+local on_enter = require('events').on_enter
 
-add_on_event('UIEnter', {
-	{
-		src = 'r4ppz/lspeek.nvim',
-		opts = {
-			window = {
-				width = 70,
-				height = 15,
-				border = 'single',
-			},
-			stack_limit = 7,
-			select_first = false,
-			keymaps = {
-				close = 'q',
-				split = 's',
-				vsplit = 'v',
-				enter = '<CR>',
-			},
+on_enter({
+	name = 'lspeek',
+	opts = {
+		window = {
+			width = 70,
+			height = 15,
+			border = 'single',
 		},
-		on_setup = function()
-			local bind = vim.keymap.set
-			local ps = require('lspeek')
-
-			bind('n', '<a-f12>', ps.peek_definition, { desc = 'Peek definition' })
-			bind('n', '<c-f12>', ps.peek_type_definition, { desc = 'Peek type definition' })
-		end,
+		stack_limit = 7,
+		select_first = false,
+		keymaps = {
+			close = 'q',
+			split = 's',
+			vsplit = 'v',
+			enter = '<CR>',
+		},
 	},
+	after = function(mod)
+		local bind = vim.keymap.set
+
+		bind('n', '<a-f12>', mod.peek_definition, { desc = 'Peek definition' })
+		bind('n', '<c-f12>', mod.peek_type_definition, { desc = 'Peek type definition' })
+	end,
 })

@@ -1,7 +1,2 @@
-local add_on_event = require('pack').add_on_event
-
-add_on_event('UIEnter', {
-	{
-		src = 'monkoose/matchparen.nvim',
-	},
-})
+-- Matchparen.nvim
+require('events').on_enter({ name = 'matchparen' })

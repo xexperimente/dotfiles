@@ -1,0 +1,42 @@
+local M = {}
+
+function M.show_messages()
+	local messages = vim.api.nvim_exec2('messages', { output = true })
+
+	Snacks.win({
+		text = messages.output,
+		width = 0.8,
+		height = 0.8,
+		border = vim.g.winborder,
+		wo = {
+			spell = false,
+			wrap = false,
+			signcolumn = 'yes',
+			statuscolumn = ' ',
+			conceallevel = 3,
+		},
+		keys = {
+			['<esc>'] = 'close',
+			q = 'close',
+		},
+	}):set_title('Messages', 'center')
+end
+
+function M.dashboard_file_format(item, ctx)
+	local fname = vim.fn.fnamemodify(item.file, ':~')
+	fname = ctx.width and #fname > ctx.width and vim.fn.pathshorten(fname) or fname
+	if #fname > ctx.width then
+		local dir = vim.fn.fnamemodify(fname, ':h')
+		local file = vim.fn.fnamemodify(fname, ':t')
+		if dir and file then
+			file = file:sub(math.floor(-(ctx.width - #dir - 2)))
+			fname = dir .. '/…' .. file
+		end
+	end
+	fname = fname:gsub('\\', '/')
+	local dir, file = fname:match('^(.*)[\\/](.+)$')
+	return dir and { { dir .. '/', hl = 'SnacksPickerDir' }, { file, hl = 'SnacksDashboardFile' } }
+		or { { fname, hl = 'SnacksDashboardFile' } }
+end
+
+return M

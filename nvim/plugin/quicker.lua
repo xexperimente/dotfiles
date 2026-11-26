@@ -1,4 +1,5 @@
-local add_on_event = require('pack').add_on_event
+-- stevearc/quicker.nvim
+local on_enter = require('events').on_enter
 
 function _G.filter_text()
 	if vim.bo.buftype ~= 'quickfix' then return '' end
@@ -19,35 +20,31 @@ function _G.filter_text()
 	return ''
 end
 
--- Improved quickfix UI.
-add_on_event('UIEnter', {
-	{
-		src = 'stevearc/quicker.nvim',
+on_enter({
+	name = 'quicker',
+	opts = {
 		opts = {
-			opts = {
-				signcolumn = 'no',
-			},
-			borders = {
-				vert = '|',
-			},
-			on_qf = function(bufnr)
-				local winid = vim.fn.bufwinid(bufnr)
-				vim.api.nvim_win_call(winid, function()
-					-- vim.opt_local.listchars:append({ space = ' ' })
-					vim.wo.statusline = ' %#FloatTitle#%q%#StatusLine#%* %= %{v:lua.filter_text()} | %l/%L'
-
-					vim.cmd('redrawstatus')
-				end)
-			end,
+			signcolumn = 'no',
 		},
-		on_setup = function()
-			local quick = require('quicker')
-			local bind = vim.keymap.set
+		borders = {
+			vert = '|',
+		},
+		on_qf = function(bufnr)
+			local winid = vim.fn.bufwinid(bufnr)
+			vim.api.nvim_win_call(winid, function()
+				-- vim.opt_local.listchars:append({ space = ' ' })
+				vim.wo.statusline = ' %#FloatTitle#%q%#StatusLine#%* %= %{v:lua.filter_text()} | %l/%L'
 
-			bind('n', '<leader>xq', function() quick.toggle() end, { desc = 'Toggle quickfix' })
-			bind('n', '<leader>xl', function() quick.toggle({ loclist = true }) end, { desc = 'Toggle loclist list' })
-			bind('n', '>', function() quick.expand({ add_to_existing = true }) end, { desc = 'Expand context' })
-			bind('n', '<', function() quick.collapse() end, { desc = 'Collapse context' })
+				vim.cmd('redrawstatus')
+			end)
 		end,
 	},
+	after = function(mod)
+		local bind = vim.keymap.set
+
+		bind('n', '<leader>xq', function() mod.toggle() end, { desc = 'Toggle quickfix' })
+		bind('n', '<leader>xl', function() mod.toggle({ loclist = true }) end, { desc = 'Toggle loclist list' })
+		bind('n', '>', function() mod.expand({ add_to_existing = true }) end, { desc = 'Expand context' })
+		bind('n', '<', function() mod.collapse() end, { desc = 'Collapse context' })
+	end,
 })

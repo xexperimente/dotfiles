@@ -1,3 +1,6 @@
-local add_on_event = require('pack').add_on_event
+-- Smart-paste.nvim
+local on_enter = require('events').on_enter
 
-add_on_event('UIEnter', { { src = 'nemanjamalesija/smart-paste.nvim' } })
+on_enter({
+	name = 'smart-paste',
+})

@@ -7,7 +7,9 @@ vim.g.inlay_hints = false
 
 local servers = {
 	'emmylua_ls',
-	'clangd',
+	-- 'clangd',
+	'clice',
+	'neocmake',
 	'nushell',
 	'biome',
 	'zls',
@@ -17,11 +19,11 @@ local servers = {
 ---@param client vim.lsp.Client
 ---@param bufnr integer
 local function on_attach(client, bufnr)
-	local bind = vim.keymap.set
+	local bind = function(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { desc = desc }) end
 	local diag = vim.diagnostic
 
-	bind('n', '[e', function() diag.jump({ count = -1, severity = diag.severity.ERROR }) end, { desc = 'Previous error' })
-	bind('n', ']e', function() diag.jump({ count = 1, severity = diag.severity.ERROR }) end, { desc = 'Next error' })
+	bind('n', '[e', function() diag.jump({ count = -1, severity = diag.severity.ERROR }) end, 'Previous error')
+	bind('n', ']e', function() diag.jump({ count = 1, severity = diag.severity.ERROR }) end, 'Next error')
 
 	-- Enable codelens
 	if client:supports_method('textDocument/codeLens') then
@@ -36,50 +38,43 @@ local function on_attach(client, bufnr)
 			callback = function() toggle_codelens(bufnr) end,
 		})
 
-		bind({ 'n', 'x' }, '<leader>cl', toggle_codelens, { desc = 'Toggle Codelens' })
+		bind({ 'n', 'x' }, '<leader>cl', toggle_codelens, 'Toggle Codelens')
 	end
 
 	-- Enable code actions
 	if client:supports_method('textDocument/codeAction') then
 		require('lightbulb').attach_lightbulb(bufnr, client) -- Show indicator on lines with code action.
 
-		bind({ 'n', 'x' }, '<f4>', vim.lsp.buf.code_action, { desc = 'Code Action' })
+		bind({ 'n', 'x' }, '<f4>', vim.lsp.buf.code_action, 'Code Action')
 	end
 
 	if client:supports_method('textDocument/documentColor') then
-		bind(
-			{ 'n', 'x' },
-			'grc',
-			vim.lsp.document_color.color_presentation,
-			{ desc = 'vim.lsp.document_color.color_presentation()' }
-		)
+		bind({ 'n', 'x' }, 'grc', vim.lsp.document_color.color_presentation, 'vim.lsp.document_color.color_presentation')
 	end
 
 	if client:supports_method('textDocument/references') then
-		bind('n', 'grr', '<cmd>lua Snacks.picker.lsp_references()<cr>', { desc = 'vim.lsp.buf.references()' })
+		bind('n', 'grr', Snacks.picker.lsp_references, 'vim.lsp.buf.references')
 	end
 
 	if client:supports_method('textDocument/typeDefinition') then
-		bind('n', 'grt', '<cmd>lua Snacks.picker.lsp_type_definitions<cr>', { desc = 'Go to type definition' })
+		bind('n', 'grt', Snacks.picker.lsp_type_definitions, 'Goto type definition')
 	end
 
 	if client:supports_method('textDocument/documentSymbol') then
-		bind('n', 'gO', '<cmd>lua Snacks.picker.lsp_symbols<cr>', { desc = 'Document symbols' })
+		bind('n', 'gO', Snacks.picker.lsp_symbols, 'Document symbols')
 	end
 
 	if client:supports_method('textDocument/definition') then
-		bind('n', 'gd', Snacks.picker.lsp_definitions, { desc = 'Go to definition' })
-		bind('n', 'gD', Snacks.picker.lsp_declarations, { desc = 'Go to declaration' })
+		bind('n', 'gd', Snacks.picker.lsp_definitions, 'Goto definition')
+		bind('n', 'gD', Snacks.picker.lsp_declarations, 'Goto declaration')
 	end
 
 	-- Enable symbol rename
-	if client:supports_method('textDocument/rename') then
-		bind('n', '<f2>', vim.lsp.buf.rename, { desc = 'Rename symbol' })
-	end
+	if client:supports_method('textDocument/rename') then bind('n', '<f2>', vim.lsp.buf.rename, 'Rename symbol') end
 
 	-- Show diagnostic float window
 	if client:supports_method('textDocument/diagnostic') then
-		bind('n', '<leader>cd', diag.open_float, { desc = 'Open diagnostics window' })
+		bind('n', '<leader>cd', diag.open_float, 'Open diagnostics window')
 	end
 end
 

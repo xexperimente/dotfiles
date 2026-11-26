@@ -1,20 +1,12 @@
--- Enable the experimental Lua module loader
-vim.loader.enable()
+vim.loader.enable(true)
 
--- General setup
 require('options')
 require('keybinds')
 require('autocmds')
-require('commands')
 require('lsp')
 require('statusline')
+require('plugins')
 
--- Colorscheme
-local theme = vim.opt.background:get() == 'dark' and 'rosepine-moon' or 'rosepine-dawn'
-vim.cmd.colorscheme(theme)
+vim.cmd.colorscheme('rosepine-dawn')
 
--- Interactive textual undotree
-vim.cmd.packadd('nvim.undotree')
-
--- Enable the new experimental command-line features
-require('vim._core.ui2').enable({})
+require('vim._core.ui2').enable()
