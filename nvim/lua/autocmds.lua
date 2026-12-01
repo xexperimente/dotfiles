@@ -38,7 +38,7 @@ autocmd('FileType', {
 	desc = 'Close with <q> or <esc>',
 	callback = function(ev)
 		vim.keymap.set('n', 'q', '<cmd>quit<cr>', { buffer = true })
-		vim.keymap.set('n', '<esc>', '<cmd>quit<cr>', { buffer = true })
+		-- vim.keymap.set('n', '<esc>', '<cmd>quit<cr>', { buffer = true })
 		if ev.match == 'help' then vim.keymap.set('n', '<cr>', '<c-]>', { buffer = true }) end
 	end,
 })
