@@ -213,7 +213,7 @@ local function progress()
 	return with_hl(string.format('%d', percentage) .. '%% ', 'StatusLineHighlight')
 end
 
-function _MyStatusline()
+function _CustomStatusline()
 	return nvim_mode()
 		.. git_status()
 		.. filepath()
@@ -225,4 +225,4 @@ function _MyStatusline()
 		.. progress()
 end
 
-vim.o.statusline = '%!v:lua._MyStatusline()'
+vim.o.statusline = '%!v:lua._CustomStatusline()'

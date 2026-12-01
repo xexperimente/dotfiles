@@ -13,6 +13,7 @@ local function get_buf_info(bufnr)
 	-- Handle special buffer types
 	if buftype == 'terminal' then return 'Terminal' end
 	if filetype == 'checkhealth' then return 'Checkhealth' end
+	if filetype == 'nvim-pack' then return 'Pack' end
 
 	if bufname == '' then return 'Tab' end
 
@@ -50,7 +51,7 @@ end
 
 ---Render the complete tabline
 ---@return string
-function _G.render_tabs()
+function _CustomTabline()
 	local ok, result = pcall(function()
 		local parts = {}
 		local current_tab = vim.fn.tabpagenr()
@@ -69,4 +70,4 @@ function _G.render_tabs()
 end
 
 vim.o.showtabline = 1
-vim.o.tabline = '%!v:lua.render_tabs()'
+vim.o.tabline = '%!v:lua._CustomTabline()'
