@@ -166,6 +166,7 @@ local keybinds = {
 		{ 't', function() Snacks.terminal.toggle(nil, { win = { position = 'float' } }) end, 'Open terminal' },
 		{ 'T', function() Snacks.terminal.open(nil, { win = { position = 'right' } }) end, 'Open terminal(right)' },
 		{ 'z', function() Snacks.zen.zoom() end, 'Toggle zoom' },
+		{ 'Z', function() Snacks.zen.zen() end, 'Toggle zen' },
 	},
 	global = {
 		-- LSP
