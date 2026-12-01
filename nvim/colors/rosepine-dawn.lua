@@ -202,6 +202,10 @@ local groups = {
 	StatusLineDim = { fg = colors.subtle, bg = colors.base },
 	StatusLineHighlight = { fg = colors.gold, bg = colors.base },
 
+	TabLineActive = { fg = colors.base, bg = colors.rose },
+	TabLineInactive = { fg = colors.subtle, bg = colors.overlay },
+	TabLineFill = { bg = colors.base },
+
 	-- LSP.
 	ComplHint = { link = 'Comment' },
 	DiagnosticDeprecated = { strikethrough = true, fg = colors.text },

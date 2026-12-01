@@ -5,6 +5,7 @@ require('keybinds')
 require('autocmds')
 require('lsp')
 require('statusline')
+require('tabline')
 require('plugins')
 
 vim.cmd.colorscheme('rosepine-dawn')
