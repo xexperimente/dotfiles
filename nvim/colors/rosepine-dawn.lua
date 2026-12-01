@@ -221,9 +221,9 @@ local groups = {
 	DiagnosticUnnecessary = { fg = colors.subtle, italic = true },
 	LspCodeLens = { fg = colors.muted },
 	LspInlayHint = { fg = colors.muted, italic = true },
-	LspReferenceRead = { fg = colors.base, bg = colors.gold }, -- bg = colors.highlight_low
+	LspReferenceRead = { fg = colors.subtle, bg = colors.overlay }, -- bg = colors.highlight_low
 	LspReferenceText = { bg = colors.overlay },
-	LspReferenceWrite = { fg = colors.base, bg = colors.rose },
+	LspReferenceWrite = { fg = colors.rose, bg = colors.overlay },
 	LspSignatureActiveParameter = { bold = true, underline = true, sp = colors.text },
 
 	-- Blink.cmp
