@@ -14,6 +14,7 @@ on_enter({
 
 		-- Add or skip adding a new cursor by matching word/selection
 		bind({ 'n', 'x' }, '<C-N>', function() mod.matchAddCursor(1) end)
+		bind({ 'n', 'x' }, '<C-U>', function() mod.matchSkipCursor(-1) end)
 		bind({ 'n', 'x' }, '<C-S>', function() mod.matchSkipCursor(1) end)
 
 		-- Increment/decrement sequences, treating all cursors as one sequence.
