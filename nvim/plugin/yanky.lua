@@ -15,5 +15,7 @@ require('events').on_enter({
 		bind('n', '[y', '<Plug>(YankyCycleForward)', { desc = 'Cycle forward through yank history' })
 		bind('n', ']y', '<Plug>(YankyCycleBackward)', { desc = 'Cycle backward through yank history' })
 		bind({ 'n', 'x' }, 'y', '<Plug>(YankyYank)', { desc = 'Yanky yank' })
+		---@diagnostic disable-next-line: undefined-field
+		bind('n', '<leader>sy', function() Snacks.picker.yanky() end, { desc = 'Yank history' })
 	end,
 })

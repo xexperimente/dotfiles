@@ -19,7 +19,15 @@ require('snacks').setup({
 					'.cache',
 				},
 			},
-			grep = { hidden = true },
+			grep = {
+				hidden = true,
+				exclude = {
+					'.svn',
+					'.cache',
+					'.clice',
+					'.vs',
+				},
+			},
 			explorer = {
 				tree = true,
 				auto_close = true,
@@ -165,6 +173,7 @@ local keybinds = {
 		-- Terminal
 		{ 't', function() Snacks.terminal.toggle(nil, { win = { position = 'float' } }) end, 'Open terminal' },
 		{ 'T', function() Snacks.terminal.open(nil, { win = { position = 'right' } }) end, 'Open terminal(right)' },
+		-- Zen
 		{ 'z', function() Snacks.zen.zoom() end, 'Toggle zoom' },
 		{ 'Z', function() Snacks.zen.zen() end, 'Toggle zen' },
 	},

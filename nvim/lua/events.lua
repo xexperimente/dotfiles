@@ -20,7 +20,7 @@ local setup_on_event = function(event, plugin)
 				mod.setup(opts or {})
 			end
 
-			if plugin.after then plugin.after(mod) end
+			if plugin.after then vim.schedule(function() plugin.after(mod) end) end
 		end,
 	})
 end
